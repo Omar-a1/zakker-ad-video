@@ -1,7 +1,19 @@
 import React from "react";
-import { AbsoluteFill, Sequence } from "remotion";
+import {
+  AbsoluteFill,
+  Audio,
+  Sequence,
+  interpolate,
+  staticFile,
+  useCurrentFrame,
+} from "remotion";
 import "./fonts.css";
-import { LIGHT_THEME, SCENE_TIMINGS } from "./tokens";
+import {
+  LIGHT_THEME,
+  OUTRO_FADE_FRAMES,
+  SCENE_TIMINGS,
+  VIDEO,
+} from "./tokens";
 import { Scene1Problem } from "./scenes/Scene1Problem";
 import { Scene2Reveal } from "./scenes/Scene2Reveal";
 import { Scene3Notifications } from "./scenes/Scene3Notifications";
@@ -9,19 +21,36 @@ import { Scene4Reading } from "./scenes/Scene4Reading";
 import { Scene5Outro } from "./scenes/Scene5Outro";
 
 /**
- * الإعلان الترويجي الكامل لموقع "ذكّر"
- * المدة: 30 ثانية (900 إطار @ 30fps) | المقاس: 1080×1920 (9:16)
+ * الإعلان الترويجي الكامل لموقع "ذكّر" مع التعليق الصوتي الخارجي (ElevenLabs)
+ * المدة: 35.004 ثانية (1051 إطار) + 15 إطار Fade Out = 1066 إطار @ 30fps
+ * المقاس: 1080×1920 (9:16)
  */
 export const ZakkerAd: React.FC = () => {
+  const frame = useCurrentFrame();
+
+  const outroFadeOpacity = interpolate(
+    frame,
+    [VIDEO.durationInFrames - OUTRO_FADE_FRAMES, VIDEO.durationInFrames],
+    [1, 0],
+    {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    }
+  );
+
   return (
     <AbsoluteFill
       dir="rtl"
       style={{
         backgroundColor: LIGHT_THEME.bg,
         direction: "rtl",
+        opacity: outroFadeOpacity,
       }}
     >
-      {/* المشهد 1 — المشكلة (0:00 – 0:06) */}
+      {/* التعليق الصوتي الخارجي من ElevenLabs */}
+      <Audio src={staticFile("voiceover.mp3")} />
+
+      {/* المشهد 1 — المشكلة (0:00 – 0:07.0) */}
       <Sequence
         name="1 - المشكلة"
         from={SCENE_TIMINGS.problem.start}
@@ -30,7 +59,7 @@ export const ZakkerAd: React.FC = () => {
         <Scene1Problem />
       </Sequence>
 
-      {/* المشهد 2 — دخول "ذكّر" (0:06 – 0:11) */}
+      {/* المشهد 2 — دخول "ذكّر" (0:07.0 – 0:12.8) */}
       <Sequence
         name="2 - دخول ذكّر"
         from={SCENE_TIMINGS.reveal.start}
@@ -39,7 +68,7 @@ export const ZakkerAd: React.FC = () => {
         <Scene2Reveal />
       </Sequence>
 
-      {/* المشهد 3 — الإشعارات اللحظية (0:11 – 0:18) */}
+      {/* المشهد 3 — الإشعارات اللحظية (0:12.8 – 0:21.0) */}
       <Sequence
         name="3 - الإشعارات اللحظية"
         from={SCENE_TIMINGS.notifications.start}
@@ -48,7 +77,7 @@ export const ZakkerAd: React.FC = () => {
         <Scene3Notifications />
       </Sequence>
 
-      {/* المشهد 4 — أقسام وراحة القراءة (0:18 – 0:25) */}
+      {/* المشهد 4 — أقسام وراحة القراءة (0:21.0 – 0:29.2) */}
       <Sequence
         name="4 - أقسام وراحة القراءة"
         from={SCENE_TIMINGS.reading.start}
@@ -57,7 +86,7 @@ export const ZakkerAd: React.FC = () => {
         <Scene4Reading />
       </Sequence>
 
-      {/* المشهد 5 — الختام (0:25 – 0:30) */}
+      {/* المشهد 5 — الختام (0:29.2 – 0:35.5) */}
       <Sequence
         name="5 - الختام"
         from={SCENE_TIMINGS.outro.start}

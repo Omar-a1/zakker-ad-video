@@ -35,19 +35,23 @@ export const FONTS = {
   amiri: "'Amiri', 'Thmanyah Serif Text', serif",
 } as const;
 
+export const VOICEOVER_DURATION_SECONDS = 35.004;
+export const VOICEOVER_FRAMES = Math.ceil(VOICEOVER_DURATION_SECONDS * 30); // 1051
+export const OUTRO_FADE_FRAMES = 15;
+
 export const VIDEO = {
   width: 1080,
   height: 1920,
   fps: 30,
-  durationInFrames: 900, // 30 seconds
+  durationInFrames: VOICEOVER_FRAMES + OUTRO_FADE_FRAMES, // 1066 frames (~35.53s)
 } as const;
 
 export const SCENE_TIMINGS = {
-  problem: { start: 0, duration: 180 }, // 0:00 – 0:06
-  reveal: { start: 180, duration: 150 }, // 0:06 – 0:11
-  notifications: { start: 330, duration: 210 }, // 0:11 – 0:18
-  reading: { start: 540, duration: 210 }, // 0:18 – 0:25
-  outro: { start: 750, duration: 150 }, // 0:25 – 0:30
+  problem: { start: 0, duration: 210 }, // 0:00 – 0:07.0
+  reveal: { start: 210, duration: 175 }, // 0:07.0 – 0:12.8
+  notifications: { start: 385, duration: 245 }, // 0:12.8 – 0:21.0
+  reading: { start: 630, duration: 245 }, // 0:21.0 – 0:29.2
+  outro: { start: 875, duration: 191 }, // 0:29.2 – 0:35.5 (includes 15-frame fade out)
 } as const;
 
 export const SITE_URL = "zakkerr.vercel.app";
